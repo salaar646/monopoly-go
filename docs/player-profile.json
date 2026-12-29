@@ -1,0 +1,35 @@
+{
+  "schemaVersion": 1,
+  "revision": 42,
+  "playerId": "example-player",
+  "wallet": {
+    "sunshards": 1250,
+    "prismstones": 8
+  },
+  "breeze": {
+    "available": 42,
+    "capacity": 60,
+    "nextTickAt": "2026-01-15T09:35:00Z"
+  },
+  "skyway": {
+    "boardId": "sunbell-haven",
+    "nodeId": 0,
+    "skyworks": {
+      "windmill": 3,
+      "kite-workshop": 2,
+      "sun-orchard": 2,
+      "weather-observatory": 1,
+      "great-kiln": 0
+    }
+  },
+  "windWards": 2,
+  "skyAtlas": {
+    "creatures-of-dawn": {
+      "pufffinch": 3,
+      "dewtail": 1,
+      "ribbonwing": 1
+    }
+  },
+  "lastDailyClaimDay": "2026-01-15",
+  "updatedAt": "2026-01-15T09:32:00Z"
+}

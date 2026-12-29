@@ -1,0 +1,37 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Kitekiln · Practice island</title>
+<link rel="icon" href="/kite.png">
+<style>
+  body { margin:0; background:#153659; display:grid; place-items:center; height:100dvh }
+  svg { width:min(100vw,50dvh); background:url(/sky.png) center/cover; font-family:Arial,sans-serif;
+        font-weight:bold; text-anchor:middle; user-select:none; touch-action:none; cursor:pointer }
+  text { dominant-baseline:central }
+  #status { position:absolute; color:white; font: bold 18px sans-serif; background:#153659 }
+</style>
+<svg viewBox="0 0 390 780" aria-label="Sunbell Haven"></svg>
+<div id="status">Opening practice island…</div>
+<script>
+const board = document.querySelector("svg"), statusText = document.querySelector("#status");
+const socket = new WebSocket("/game");
+let timer;
+socket.onopen = () => socket.send("tick");
+socket.onclose = () => { clearTimeout(timer); statusText.textContent = "Disconnected. Reload for a new island."; };
+socket.onmessage = ({data}) => {
+    statusText.textContent = "";
+    const split = data.indexOf("|"), phase = data.slice(0, split);
+    board.innerHTML = data.slice(split + 1);
+    clearTimeout(timer);
+    const moving = phase === "Flying" || phase === "FindingRival";
+    timer = setTimeout(() => socket.send("tick"), moving ? 33 : phase === "Memorize" ? 100 : 1000);
+};
+board.onpointerup = event => {
+    const b = board.getBoundingClientRect();
+    const x = Math.floor((event.clientX - b.left) * 390 / b.width);
+    const y = Math.floor((event.clientY - b.top) * 780 / b.height);
+    if (socket.readyState === 1) socket.send(x + "," + y);
+};
+</script>
+</html>

@@ -1,0 +1,22 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!129 &1
+PlayerSettings:
+  m_ObjectHideFlags: 0
+  productGUID: 24392b07ada64059b37233047373660f
+  companyName: Kitekiln
+  productName: Kitekiln
+  defaultScreenOrientation: 0
+  defaultScreenWidth: 390
+  defaultScreenHeight: 780
+  bundleVersion: 0.1.0
+  applicationIdentifier:
+    Android: com.salaar646.kitekiln.prototype
+  overrideDefaultApplicationIdentifier: 1
+  AndroidBundleVersionCode: 1
+  AndroidMinSdkVersion: 26
+  AndroidTargetSdkVersion: 0
+  AndroidTargetArchitectures: 2
+  scriptingBackend:
+    Android: 1
+  activeInputHandler: 0
